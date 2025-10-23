@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Profile Fetcher - Day 19</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fab fa-github"></i> GitHub Profile Fetcher</h1>
+            <p>Discover GitHub profiles and repositories</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <div class="search-input-group">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="username-input" placeholder="Enter GitHub username..." autocomplete="off">
+                    <button id="search-btn" class="search-btn">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                </div>
+                <div class="search-suggestions">
+                    <span class="suggestion-label">Try:</span>
+                    <button class="suggestion-btn" data-username="octocat">octocat</button>
+                    <button class="suggestion-btn" data-username="torvalds">torvalds</button>
+                    <button class="suggestion-btn" data-username="gaearon">gaearon</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="loading hidden">
+            <div class="loading-spinner"></div>
+            <p>Fetching profile...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error" class="error hidden">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Profile Not Found</h3>
+            <p>Sorry, we couldn't find a GitHub profile with that username.</p>
+            <button id="retry-btn" class="btn btn-secondary">
+                <i class="fas fa-redo"></i>
+                Try Again
+            </button>
+        </div>
+
+        <!-- Profile Display -->
+        <div id="profile-container" class="profile-container hidden">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <img id="avatar" src="" alt="Profile Avatar">
+                </div>
+                <div class="profile-info">
+                    <h2 id="name" class="profile-name"></h2>
+                    <p id="username" class="profile-username"></p>
+                    <p id="bio" class="profile-bio"></p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <i class="fas fa-users"></i>
+                            <span id="followers">0</span>
+                            <small>Followers</small>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-user-plus"></i>
+                            <span id="following">0</span>
+                            <small>Following</small>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-code-branch"></i>
+                            <span id="repos">0</span>
+                            <small>Repositories</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <a id="github-link" href="#" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i>
+                        View on GitHub
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Details -->
+            <div class="profile-details">
+                <div class="detail-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                    <p id="location">Not specified</p>
+                </div>
+                <div class="detail-card">
+                    <h3><i class="fas fa-link"></i> Website</h3>
+                    <a id="website" href="#" target="_blank">Not specified</a>
+                </div>
+                <div class="detail-card">
+                    <h3><i class="fas fa-calendar"></i> Joined</h3>
+                    <p id="join-date">Not available</p>
+                </div>
+                <div class="detail-card">
+                    <h3><i class="fas fa-building"></i> Company</h3>
+                    <p id="company">Not specified</p>
+                </div>
+            </div>
+
+            <!-- Repositories Section -->
+            <div class="repositories-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-code-branch"></i> Recent Repositories</h3>
+                    <button id="refresh-repos" class="btn btn-secondary">
+                        <i class="fas fa-sync"></i>
+                        Refresh
+                    </button>
+                </div>
+                <div id="repositories" class="repositories-grid">
+                    <!-- Repositories will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Users Section -->
+        <div class="popular-users">
+            <h3><i class="fas fa-star"></i> Popular Developers</h3>
+            <div class="users-grid">
+                <div class="user-card" data-username="octocat">
+                    <img src="https://github.com/octocat.png" alt="octocat">
+                    <h4>octocat</h4>
+                    <p>GitHub's mascot</p>
+                </div>
+                <div class="user-card" data-username="torvalds">
+                    <img src="https://github.com/torvalds.png" alt="torvalds">
+                    <h4>torvalds</h4>
+                    <p>Linux creator</p>
+                </div>
+                <div class="user-card" data-username="gaearon">
+                    <img src="https://github.com/gaearon.png" alt="gaearon">
+                    <h4>gaearon</h4>
+                    <p>React creator</p>
+                </div>
+                <div class="user-card" data-username="tj">
+                    <img src="https://github.com/tj.png" alt="tj">
+                    <h4>tj</h4>
+                    <p>Express.js creator</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
